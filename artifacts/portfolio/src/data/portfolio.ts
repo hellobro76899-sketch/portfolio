@@ -56,7 +56,7 @@ export const experience = [
   {
     organization: "SRM University AP",
     role: "B.Tech Computer Science Engineering Student",
-    period: "July 2023 — Present",
+    period: "July 2025 — Present",
     location: "Andhra Pradesh, India",
     description:
       "Learning software engineering fundamentals including data structures, algorithms, operating systems, and full-stack web development.",
@@ -65,7 +65,7 @@ export const experience = [
   {
     organization: "IEEE",
     role: "Associate Core Committee Member — Graphics Designer",
-    period: "2023 — Present",
+    period: "2026 — Present",
     location: "",
     description:
       "Contributing to IEEE activities by designing graphics, event visuals, and promotional materials for technical events and community initiatives.",
