@@ -1,0 +1,158 @@
+You are a senior frontend engineer improving a Next.js portfolio website.
+
+The current loading screen is not smooth and looks basic. 
+Your task is to redesign the loading experience and create an interactive scroll-based intro animation before the main portfolio page appears.
+
+IMPORTANT
+Do not break the layout of the portfolio page.
+The intro animation must smoothly transition into the main site.
+
+Tech Stack
+Next.js
+Tailwind CSS
+shadcn/ui
+
+Add animation libraries:
+
+GSAP
+ScrollTrigger
+Lenis (smooth scrolling)
+Framer Motion
+
+------------------------------------------------
+
+STEP 1 — CREATE A FULLSCREEN INTRO SECTION
+
+Before the main portfolio loads, create a fullscreen intro page.
+
+Features:
+
+• black or gradient background
+• centered text:
+
+Adarsh Raj  
+Full Stack Developer
+
+• subtle animated background particles
+• smooth entrance animation
+• cinematic feel
+
+------------------------------------------------
+
+STEP 2 — SCROLL TO ENTER NAVIGATOR
+
+Add a scroll navigator indicator at the bottom center of the screen.
+
+Example:
+
+"Scroll to enter"
+
+with an animated mouse or arrow icon.
+
+Behavior:
+
+• when user scrolls down
+• a zoom-in animation begins
+• text scales up
+• background elements move with parallax
+• the intro fades into the main portfolio page
+
+Use GSAP ScrollTrigger for this effect.
+
+------------------------------------------------
+
+STEP 3 — ZOOM IN TRANSITION
+
+When the user scrolls:
+
+1. Text zooms slightly
+2. Background scales
+3. Elements blur and fade
+4. The main portfolio page fades in
+
+The transition must feel seamless.
+
+Animation idea:
+
+intro section scale → 1.0 → 1.3  
+opacity → 1 → 0  
+
+main page opacity → 0 → 1
+
+------------------------------------------------
+
+STEP 4 — SMOOTH SCROLLING
+
+Implement smooth scrolling using Lenis.
+
+Requirements:
+
+• inertia scrolling
+• no scroll jank
+• smooth transitions between sections
+
+------------------------------------------------
+
+STEP 5 — PREMIUM LOADING ANIMATION
+
+Before the intro appears:
+
+Add a short loading animation.
+
+Options:
+
+• animated progress bar
+• logo reveal animation
+• glowing loading line
+• fade-in transition
+
+Duration: 1–2 seconds maximum.
+
+------------------------------------------------
+
+STEP 6 — VISUAL ENHANCEMENTS
+
+Make the intro visually impressive:
+
+Add:
+
+• animated gradient background
+• floating particles
+• glow effects
+• subtle noise texture
+• parallax background movement
+
+------------------------------------------------
+
+STEP 7 — HERO REVEAL
+
+After the intro scroll animation finishes:
+
+Reveal the main hero section with:
+
+• fade up animation
+• staggered text reveal
+• smooth transition
+
+------------------------------------------------
+
+STEP 8 — PERFORMANCE
+
+Ensure:
+
+• animations use GPU acceleration
+• smooth performance on mobile
+• respect reduced motion accessibility settings
+
+------------------------------------------------
+
+FINAL RESULT
+
+The website should feel like:
+
+• modern
+• cinematic
+• smooth
+• interactive
+
+Similar experience to high-end portfolios and product websites.
