@@ -1,0 +1,201 @@
+You are a senior frontend engineer improving a Next.js developer portfolio.
+
+The current website is too simple and mostly white themed. 
+Your task is to upgrade the portfolio visually using modern animations, scroll effects, and interactive transitions while keeping the design minimal, elegant, and professional.
+
+IMPORTANT:
+Do not break the layout or responsiveness. 
+Enhance the UI with modern developer portfolio effects similar to Stripe, Vercel, and Linear websites.
+
+Tech stack:
+Next.js
+Tailwind CSS
+shadcn/ui
+
+Add modern animation libraries and interactive UI elements.
+
+------------------------------------------------
+
+ANIMATION LIBRARIES TO ADD
+
+Install and integrate the following libraries:
+
+Framer Motion → for page transitions and UI animations  
+GSAP → for advanced timeline animations  
+Lenis → for smooth scrolling  
+React Intersection Observer → for scroll-triggered animations  
+Three.js or Spline → for 3D hero background elements  
+React Bits components → for micro interactions
+
+------------------------------------------------
+
+GLOBAL EXPERIENCE IMPROVEMENTS
+
+Implement these effects across the website:
+
+• Smooth scrolling with inertia using Lenis
+• Page transition animations using Framer Motion
+• Section fade-in animations when scrolling
+• Hover animations on buttons and project cards
+• Animated gradient backgrounds
+• Subtle glassmorphism UI elements
+• Magnetic buttons
+• Cursor glow effect
+• Parallax scrolling layers
+• Scroll progress indicator at the top
+
+------------------------------------------------
+
+HERO SECTION IMPROVEMENTS
+
+Transform the hero section into a visually engaging landing area.
+
+Add:
+
+• Animated gradient background
+• Floating particles
+• Subtle 3D background element using Spline
+• Text reveal animation
+• Typing animation for role text
+• Animated call-to-action buttons
+• Mouse-following glow effect
+
+Hero text:
+
+Adarsh Raj  
+B.Tech CSE Student & Full Stack Developer  
+
+Add a short animated tagline:
+
+"Building scalable web applications and modern web experiences."
+
+------------------------------------------------
+
+SCROLL EFFECTS
+
+Each section should animate when it enters the viewport.
+
+Implement:
+
+• fade-up animation
+• staggered animations for cards
+• parallax scrolling for background elements
+• smooth scaling transitions
+• slide-in effects for sections
+
+------------------------------------------------
+
+PROJECT SECTION IMPROVEMENTS
+
+Upgrade project cards with:
+
+• hover lift animation
+• gradient border glow
+• animated tech stack badges
+• project image zoom on hover
+• subtle shadow transitions
+• card reveal animation when scrolling
+
+------------------------------------------------
+
+SKILLS SECTION
+
+Create an interactive skills display.
+
+Possible design:
+
+Option 1:
+Animated skill cards with hover glow
+
+Option 2:
+Orbiting tech stack icons around a center element
+
+Option 3:
+Animated progress bars
+
+------------------------------------------------
+
+INTERACTIVE ELEMENTS
+
+Add these modern UI elements:
+
+• magnetic hover buttons
+• glowing CTA buttons
+• animated underline links
+• ripple click effects
+• animated counters for stats
+• floating code snippets
+
+------------------------------------------------
+
+MICRO INTERACTIONS
+
+Add subtle but premium interactions:
+
+• button hover bounce
+• link underline animation
+• card tilt effect
+• icon rotation on hover
+• smooth color transitions
+
+------------------------------------------------
+
+PAGE TRANSITIONS
+
+When navigating pages:
+
+• add smooth fade + slide transitions
+• animate route changes using Framer Motion
+
+------------------------------------------------
+
+LOADING EXPERIENCE
+
+Add a premium loading animation.
+
+Options:
+
+• animated logo loader
+• progress bar loader
+• smooth fade-in after loading
+
+------------------------------------------------
+
+PERFORMANCE RULES
+
+Animations must be:
+
+• GPU accelerated
+• optimized for performance
+• disabled or simplified on mobile devices
+• accessible (respect reduced motion preferences)
+
+------------------------------------------------
+
+DESIGN STYLE
+
+Maintain:
+
+• minimal design
+• developer aesthetic
+• Vercel-like UI
+• modern tech portfolio feel
+
+Use:
+
+• subtle gradients
+• glassmorphism cards
+• soft shadows
+• elegant spacing
+
+------------------------------------------------
+
+FINAL GOAL
+
+Create a developer portfolio that feels:
+
+• modern
+• interactive
+• premium
+• visually impressive
+• smooth and responsive
