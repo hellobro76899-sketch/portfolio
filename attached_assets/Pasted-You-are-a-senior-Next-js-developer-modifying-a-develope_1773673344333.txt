@@ -1,0 +1,170 @@
+You are a senior Next.js developer modifying a developer portfolio website.
+
+The project already has scroll animations and a loading intro. 
+Your job is to update branding, modify experience, add a working contact form, and improve navigation animations.
+
+IMPORTANT
+Do not change the design style, layout, spacing, or animations already implemented.
+Only update content and add the requested functionality.
+
+Tech Stack
+Next.js
+Tailwind CSS
+shadcn/ui
+GSAP
+Lenis
+Framer Motion
+
+------------------------------------------------
+
+1. UPDATE BRANDING
+
+In the top-left corner navigation logo, replace the current text:
+
+AR Dev
+
+with
+
+adarsh.dev
+
+Keep the same font, size, animation, and hover effect.
+
+------------------------------------------------
+
+2. PROJECT BUTTON REDIRECT
+
+Find the "View Projects" button in the hero section.
+
+Update it so that clicking the button redirects to this link:
+
+https://github.com/adarshraj964-pixel
+
+Behavior:
+
+• open in a new tab
+• add hover glow animation
+• keep the same button styling
+
+------------------------------------------------
+
+3. EXPERIENCE SECTION UPDATE
+
+Keep the current experience:
+
+SRM University AP  
+B.Tech CSE Student  
+July 2023 — Present
+
+Then add a second experience card below it:
+
+Organization:
+IEEE
+
+Role:
+Associate Core Committee Member — Graphics Designer
+
+Description:
+Contributing to IEEE activities by designing graphics, event visuals, and promotional materials for technical events and community initiatives.
+
+Use the same experience card design and animation as the existing one.
+
+------------------------------------------------
+
+4. ADD CONTACT ME SECTION
+
+At the bottom of the portfolio page create a "Contact Me" section.
+
+Section title:
+Contact Me
+
+Add a clean modern contact form with these fields:
+
+• Name
+• Email
+• Message
+
+Buttons:
+
+Send Message
+
+------------------------------------------------
+
+5. WORKING EMAIL SENDER
+
+The contact form must actually send emails.
+
+Implement using one of the following methods:
+
+Option 1 (preferred):
+Email sending via Resend API
+
+Option 2:
+EmailJS client-side email service
+
+Requirements:
+
+• form validation
+• loading state on submit
+• success message after sending
+• error message if failed
+
+------------------------------------------------
+
+6. ADD NAVIGATION LOADING BAR
+
+Below the navigation bar add a thin animated loading progress bar.
+
+Behavior:
+
+• appears when user navigates between sections
+• animates from left to right
+• disappears when transition completes
+
+Implementation suggestion:
+
+Use NProgress or a custom animated div.
+
+------------------------------------------------
+
+7. REVERSE SCROLL ANIMATION
+
+The intro animation currently only works when scrolling down.
+
+Modify the animation so it works both ways.
+
+Behavior:
+
+When scrolling down:
+intro → zoom animation → portfolio appears
+
+When scrolling up:
+portfolio → reverse animation → intro section appears again
+
+Use GSAP ScrollTrigger with scrub enabled so animation works smoothly in both directions.
+
+------------------------------------------------
+
+8. UX IMPROVEMENTS
+
+Ensure:
+
+• smooth scroll with Lenis
+• no animation lag
+• responsive design remains intact
+• animations remain GPU accelerated
+
+------------------------------------------------
+
+FINAL RESULT
+
+After changes the website should include:
+
+• updated branding "adarsh.dev"
+• GitHub redirect button
+• IEEE experience added
+• working contact form
+• animated navigation loading bar
+• smooth reversible scroll intro animation
+
+Do not break existing animations or styling.
+Ensure the project builds successfully.

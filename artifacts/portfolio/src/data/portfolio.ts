@@ -62,6 +62,15 @@ export const experience = [
       "Learning software engineering fundamentals including data structures, algorithms, operating systems, and full-stack web development.",
     type: "education",
   },
+  {
+    organization: "IEEE",
+    role: "Associate Core Committee Member — Graphics Designer",
+    period: "2023 — Present",
+    location: "",
+    description:
+      "Contributing to IEEE activities by designing graphics, event visuals, and promotional materials for technical events and community initiatives.",
+    type: "work",
+  },
 ];
 
 export const projects = [

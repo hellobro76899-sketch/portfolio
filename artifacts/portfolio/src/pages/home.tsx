@@ -4,11 +4,17 @@ import { useInView } from "react-intersection-observer";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import emailjs from "@emailjs/browser";
 import { owner, socialLinks, skills, experience, projects } from "@/data/portfolio";
 import {
   Github, Linkedin, Twitter, Youtube, MapPin, GraduationCap,
-  Globe, ExternalLink, Menu, X, ChevronDown, Code2,
+  Globe, ExternalLink, Menu, X, ChevronDown, Code2, Send, Mail,
 } from "lucide-react";
+
+/* ─── EmailJS config — fill in your own IDs from emailjs.com ─── */
+const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  ?? "YOUR_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID ?? "YOUR_TEMPLATE_ID";
+const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  ?? "YOUR_PUBLIC_KEY";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -266,7 +272,7 @@ function Loader({ onDone }: { onDone: () => void }) {
 }
 
 /* ─── INTRO SECTION ─── */
-function IntroSection({ onScrollStart }: { onScrollStart: () => void }) {
+function IntroSection({ onScrollStart, onScrollBack }: { onScrollStart: () => void; onScrollBack: () => void }) {
   const wrapRef  = useRef<HTMLDivElement>(null);
   const textRef  = useRef<HTMLDivElement>(null);
   const bgRef    = useRef<HTMLDivElement>(null);
@@ -303,8 +309,10 @@ function IntroSection({ onScrollStart }: { onScrollStart: () => void }) {
         pin: true,
         scrub: 1.2,
         onLeave: onScrollStart,
+        onEnterBack: onScrollBack,
         onUpdate: (self) => {
           if (self.progress > 0.05) setScrollHint(false);
+          if (self.progress <= 0.01) setScrollHint(true);
         },
       },
     });
@@ -314,7 +322,7 @@ function IntroSection({ onScrollStart }: { onScrollStart: () => void }) {
       .to(ind,  { opacity: 0, y: -20, ease: "none" }, 0);
 
     return () => { tl.kill(); ScrollTrigger.getAll().forEach(t => t.kill()); };
-  }, [onScrollStart]);
+  }, [onScrollStart, onScrollBack]);
 
   return (
     <div ref={wrapRef} className="relative w-full h-screen overflow-hidden bg-[#060608]">
@@ -405,6 +413,7 @@ function Portfolio({ visible }: { visible: boolean }) {
   const heroParallax = useTransform(scrollY, [0, 600], [0, -60]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [navLoading, setNavLoading] = useState(false);
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 80);
@@ -412,11 +421,17 @@ function Portfolio({ visible }: { visible: boolean }) {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
+  const triggerNavLoad = useCallback(() => {
+    setNavLoading(true);
+    setTimeout(() => setNavLoading(false), 700);
+  }, []);
+
   const navItems = [
     { label: "About",      href: "#about"      },
     { label: "Skills",     href: "#skills"      },
     { label: "Experience", href: "#experience"  },
     { label: "Projects",   href: "#projects"    },
+    { label: "Contact",    href: "#contact"     },
   ];
 
   const stagger = { visible: { transition: { staggerChildren: 0.1 } } };
@@ -443,13 +458,14 @@ function Portfolio({ visible }: { visible: boolean }) {
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <motion.a href="#top" className="text-sm font-semibold tracking-tight text-white/80 hover:text-white font-mono" whileHover={{ scale: 1.04 }}>
-            ar<span className="text-blue-400">.</span>dev
+            adarsh<span className="text-blue-400">.</span>dev
           </motion.a>
           <nav className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
               <motion.a key={item.label} href={item.href}
                 className="animated-link px-3 py-1.5 text-sm text-white/50 hover:text-white transition-colors rounded-md hover:bg-white/5"
-                whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+                whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
+                onClick={triggerNavLoad}>
                 {item.label}
               </motion.a>
             ))}
@@ -458,13 +474,31 @@ function Portfolio({ visible }: { visible: boolean }) {
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
+
+        {/* Nav loading bar */}
+        <div className="relative h-[2px] w-full overflow-hidden">
+          <AnimatePresence>
+            {navLoading && (
+              <motion.div
+                className="absolute inset-y-0 left-0 h-full"
+                style={{ background: "linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4)" }}
+                initial={{ width: "0%", opacity: 1 }}
+                animate={{ width: "100%" }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
+              />
+            )}
+          </AnimatePresence>
+        </div>
+
         <AnimatePresence>
           {menuOpen && (
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
               className="md:hidden overflow-hidden bg-black/90 backdrop-blur-xl border-b border-white/8">
               <div className="px-4 py-3 flex flex-col gap-1">
                 {navItems.map((item) => (
-                  <a key={item.label} href={item.href} className="py-2 text-sm text-white/60 hover:text-white" onClick={() => setMenuOpen(false)}>
+                  <a key={item.label} href={item.href} className="py-2 text-sm text-white/60 hover:text-white"
+                    onClick={() => { setMenuOpen(false); triggerNavLoad(); }}>
                     {item.label}
                   </a>
                 ))}
@@ -515,10 +549,14 @@ function Portfolio({ visible }: { visible: boolean }) {
               </motion.div>
 
               <motion.div variants={fadeItem} className="flex flex-wrap items-center gap-3 pt-2">
-                <motion.a href="#projects"
+                <motion.a
+                  href="https://github.com/adarshraj964-pixel"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="glow-button relative inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-black text-sm font-semibold"
-                  whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
-                  View Projects <ExternalLink className="h-3.5 w-3.5" />
+                  whileHover={{ scale: 1.04, boxShadow: "0 0 24px rgba(96,165,250,0.5), 0 0 48px rgba(96,165,250,0.2)" }}
+                  whileTap={{ scale: 0.96 }}>
+                  View Projects <Github className="h-3.5 w-3.5" />
                 </motion.a>
                 <motion.a href="#about"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/15 bg-white/5 text-white text-sm font-semibold hover:bg-white/10 hover:border-white/25 transition-colors"
@@ -643,6 +681,7 @@ function Portfolio({ visible }: { visible: boolean }) {
 
           {/* Projects */}
           <section id="projects" className="scroll-mt-20">
+
             <FadeUp>
               <div className="flex items-center gap-3 mb-8">
                 <span className="text-xs text-white/25 font-mono uppercase tracking-widest">04</span>
@@ -656,13 +695,18 @@ function Portfolio({ visible }: { visible: boolean }) {
               ))}
             </div>
           </section>
+
+          <div className="h-px bg-gradient-to-r from-transparent via-white/8 to-transparent" />
+
+          {/* Contact */}
+          <ContactSection />
         </div>
 
         {/* Footer */}
         <footer className="border-t border-white/6">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-center sm:text-left">
-              <p className="text-sm font-semibold text-white/60 font-mono">ar<span className="text-blue-400">.</span>dev</p>
+              <p className="text-sm font-semibold text-white/60 font-mono">adarsh<span className="text-blue-400">.</span>dev</p>
               <p className="text-xs text-white/25 mt-1">© {new Date().getFullYear()} {owner.name}. All rights reserved.</p>
             </div>
             <div className="flex items-center gap-1.5">
@@ -672,6 +716,155 @@ function Portfolio({ visible }: { visible: boolean }) {
         </footer>
       </main>
     </motion.div>
+  );
+}
+
+/* ─── CONTACT SECTION ─── */
+function ContactSection() {
+  const formRef = useRef<HTMLFormElement>(null);
+  const [fields, setFields] = useState({ name: "", email: "", message: "" });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  const validate = () => {
+    const e: Record<string, string> = {};
+    if (!fields.name.trim())    e.name    = "Name is required.";
+    if (!fields.email.trim())   e.email   = "Email is required.";
+    else if (!/\S+@\S+\.\S+/.test(fields.email)) e.email = "Enter a valid email.";
+    if (!fields.message.trim()) e.message = "Message is required.";
+    return e;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const v = validate();
+    setErrors(v);
+    if (Object.keys(v).length) return;
+
+    setStatus("sending");
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        { from_name: fields.name, from_email: fields.email, message: fields.message },
+        EMAILJS_PUBLIC_KEY,
+      );
+      setStatus("success");
+      setFields({ name: "", email: "", message: "" });
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  const inputCls = (err?: string) =>
+    `w-full bg-white/4 border ${err ? "border-red-500/60" : "border-white/10"} rounded-lg px-4 py-2.5 text-sm text-white/80 placeholder:text-white/25 focus:outline-none focus:border-blue-500/50 focus:bg-white/6 transition-colors`;
+
+  return (
+    <section id="contact" className="scroll-mt-20">
+      <FadeUp>
+        <div className="flex items-center gap-3 mb-8">
+          <span className="text-xs text-white/25 font-mono uppercase tracking-widest">05</span>
+          <h2 className="text-2xl font-bold tracking-tight">Contact Me</h2>
+          <div className="flex-1 h-px bg-white/8" />
+        </div>
+      </FadeUp>
+
+      <div className="grid md:grid-cols-5 gap-10">
+        {/* Left blurb */}
+        <FadeUp delay={0.05} className="md:col-span-2 space-y-4">
+          <p className="text-sm text-white/45 leading-relaxed">
+            Have a project idea, collaboration proposal, or just want to say hello? Fill in the form and I'll get back to you as soon as possible.
+          </p>
+          <div className="flex items-center gap-2 text-sm text-white/35">
+            <Mail className="h-4 w-4 text-blue-400 shrink-0" />
+            <span className="font-mono">adarshraj964@gmail.com</span>
+          </div>
+          <div className="flex items-center gap-2 text-sm text-white/35">
+            <MapPin className="h-4 w-4 text-blue-400 shrink-0" />
+            <span>{owner.location}</span>
+          </div>
+        </FadeUp>
+
+        {/* Form */}
+        <FadeUp delay={0.12} className="md:col-span-3">
+          <form ref={formRef} onSubmit={handleSubmit} className="glass-card gradient-border rounded-xl p-6 space-y-4">
+            <div>
+              <label className="text-xs text-white/35 font-mono uppercase tracking-wider block mb-1.5">Name</label>
+              <input
+                type="text"
+                placeholder="Your name"
+                className={inputCls(errors.name)}
+                value={fields.name}
+                onChange={e => setFields(f => ({ ...f, name: e.target.value }))}
+              />
+              {errors.name && <p className="text-xs text-red-400 mt-1">{errors.name}</p>}
+            </div>
+            <div>
+              <label className="text-xs text-white/35 font-mono uppercase tracking-wider block mb-1.5">Email</label>
+              <input
+                type="email"
+                placeholder="your@email.com"
+                className={inputCls(errors.email)}
+                value={fields.email}
+                onChange={e => setFields(f => ({ ...f, email: e.target.value }))}
+              />
+              {errors.email && <p className="text-xs text-red-400 mt-1">{errors.email}</p>}
+            </div>
+            <div>
+              <label className="text-xs text-white/35 font-mono uppercase tracking-wider block mb-1.5">Message</label>
+              <textarea
+                rows={4}
+                placeholder="Your message..."
+                className={`${inputCls(errors.message)} resize-none`}
+                value={fields.message}
+                onChange={e => setFields(f => ({ ...f, message: e.target.value }))}
+              />
+              {errors.message && <p className="text-xs text-red-400 mt-1">{errors.message}</p>}
+            </div>
+
+            <motion.button
+              type="submit"
+              disabled={status === "sending"}
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white text-black text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed"
+              whileHover={status !== "sending" ? { scale: 1.02, boxShadow: "0 0 20px rgba(96,165,250,0.4)" } : {}}
+              whileTap={status !== "sending" ? { scale: 0.97 } : {}}
+            >
+              {status === "sending" ? (
+                <>
+                  <motion.span
+                    className="h-3.5 w-3.5 rounded-full border-2 border-black/40 border-t-black"
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 0.7, repeat: Infinity, ease: "linear" }}
+                  />
+                  Sending…
+                </>
+              ) : (
+                <><Send className="h-3.5 w-3.5" /> Send Message</>
+              )}
+            </motion.button>
+
+            <AnimatePresence>
+              {status === "success" && (
+                <motion.p
+                  initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                  className="text-sm text-emerald-400 text-center pt-1"
+                >
+                  Message sent! I'll get back to you soon.
+                </motion.p>
+              )}
+              {status === "error" && (
+                <motion.p
+                  initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                  className="text-sm text-red-400 text-center pt-1"
+                >
+                  Something went wrong. Please try again or email me directly.
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </form>
+        </FadeUp>
+      </div>
+    </section>
   );
 }
 
@@ -719,7 +912,7 @@ export default function Home() {
       {/* ── Intro + Portfolio (both mounted together so GSAP scroll pins work) ── */}
       {phase !== "loading" && (
         <>
-          <IntroSection onScrollStart={() => setPhase("portfolio")} />
+          <IntroSection onScrollStart={() => setPhase("portfolio")} onScrollBack={() => setPhase("intro")} />
           <Portfolio visible={phase === "portfolio"} />
         </>
       )}
