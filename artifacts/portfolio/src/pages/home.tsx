@@ -348,7 +348,7 @@ function IntroSection({ onScrollStart, onScrollBack }: { onScrollStart: () => vo
         {/* Name — line-by-line reveal */}
         <div className="overflow-hidden">
           <div className="intro-line text-[clamp(2.6rem,8vw,6rem)] font-bold tracking-tight leading-none"
-            style={{ background: "linear-gradient(135deg, #fff 30%, #94a3b8 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+            style={{ fontFamily: "'Saira', sans-serif", background: "linear-gradient(135deg, #fff 30%, #94a3b8 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
             Adarsh Raj
           </div>
         </div>
@@ -526,7 +526,8 @@ function Portfolio({ visible }: { visible: boolean }) {
                 </span>
               </motion.div>
 
-              <motion.h1 variants={fadeItem} className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-tight">
+              <motion.h1 variants={fadeItem} className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-tight"
+                style={{ fontFamily: "'Saira', sans-serif" }}>
                 <span className="text-shimmer">{owner.hero.headline}</span>
               </motion.h1>
 
